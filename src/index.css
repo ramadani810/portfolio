@@ -1,0 +1,162 @@
+
+:root {
+    font-family: "DM Sans", sans-serif;
+    color: #E5E7EB;
+    background: #080B12;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    --bg: #080B12;
+    --surface: #111827;
+    --surface-light: #1E293B;
+
+    --blue: #2563EB;
+    --blue-light: #60A5FA;
+    --blue-dark: #1D4ED8;
+
+    --orange: #F97316;
+    --orange-light: #FB923C;
+
+    --text: #E5E7EB;
+    --muted: #9CA3AF;
+
+    --border: rgba(148, 163, 184, 0.14);
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background: var(--bg);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+
+    overflow-x: hidden;
+    background: var(--bg);
+}
+
+/* ========================================
+   BALANCED GRADIENT WAVE BACKGROUND
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 85% 32% at 5% 10%,
+            rgba(37, 99, 235, 0.19),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 75% 28% at 95% 35%,
+            rgba(249, 115, 22, 0.075),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 90% 35% at 25% 85%,
+            rgba(37, 99, 235, 0.15),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 75% 30% at 100% 95%,
+            rgba(249, 115, 22, 0.065),
+            transparent 75%
+        );
+
+    background-color: var(--bg);
+}
+/* ========================================
+   GLOBAL REVEAL ANIMATIONS
+======================================== */
+
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+    opacity: 0;
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal {
+    transform: translateY(22px);
+}
+
+.reveal-left {
+    transform: translateX(-22px);
+}
+
+.reveal-right {
+    transform: translateX(22px);
+}
+
+.reveal-scale {
+    transform: scale(0.97);
+}
+
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* STAGGER DELAY */
+
+.reveal-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.3s;
+}
+
+/* ========================================
+   RESPONSIVE & ACCESSIBILITY
+======================================== */
+
+@media (max-width: 700px) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+        transition-duration: 0.45s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
